@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Baugh Greek Typing Drill (iPhone)</title>
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & MOBILE-FIRST RESET (iPhone Optimized, Zero Dependencies)
+       ========================================================================== */
+    :root {
+      --bg-page: #f3efe6;
+      --bg-surface: #ffffff;
+      --bg-card: #fffdf8;
+      --bg-subtle: #eae4d7;
+      --navy-900: #16263b;
+      --navy-800: #1e3552;
+      --navy-700: #2b4c73;
+      --navy-100: #e6ecf4;
+      --gold-600: #9a6b1e;
+      --gold-100: #f7eedc;
+      --green-700: #166534;
+      --green-600: #1e824c;
+      --green-100: #dcfce7;
+      --green-border: #86efac;
+      --rose-700: #9f1239;
+      --rose-600: #be123c;
+      --rose-100: #ffe4e6;
+      --rose-border: #fda4af;
+      --text-primary: #18202a;
+      --text-secondary: #4a5568;
+      --text-muted: #718096;
+      --border-light: #dcd5c7;
+      --border-card: #cdc3b0;
+      --shadow-sm: 0 2px 6px rgba(22, 38, 59, 0.06);
+      --shadow-md: 0 6px 18px rgba(22, 38, 59, 0.10);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-greek: "Gentium Plus", "Palatino Linotype", "Times New Roman", Georgia, serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ==========================================================================
+       IPHONE COMPACT CONTAINER (Max 430px centered, Safe-Area Aware)
+       ========================================================================== */
+    .app-container {
+      width: 100%;
+      max-width: 430px;
+      margin: 0 auto;
+      padding: calc(10px + env(safe-area-inset-top)) 12px calc(24px + env(safe-area-inset-bottom));
+    }
+
+    /* Compact Header */
+    .top-bar {
+      background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+      color: #ffffff;
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .top-bar-title h1 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .top-bar-title span {
+      display: block;
+      font-size: 0.74rem;
+      color: #c5d4e8;
+    }
+
+    .btn-chapter-toggle {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 8px 11px;
+      min-height: 38px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn-chapter-toggle:active {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    /* ==========================================================================
+       COLLAPSIBLE CHAPTER DRAWER
+       ========================================================================== */
+    .chapter-drawer {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .quick-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .btn-chip {
+      appearance: none;
+      border: 1px solid var(--border-light);
+      background: var(--bg-page);
+      color: var(--navy-900);
+      font-family: var(--font-ui);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      min-height: 34px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .btn-chip:active {
+      background: var(--navy-100);
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ch-pill {
+      appearance: none;
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 0.82rem;
+      font-weight: 700;
+      min-height: 38px;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .ch-pill.active {
+      background: var(--navy-800);
+      border-color: var(--navy-800);
+      color: #ffffff;
+    }
+
+    .btn-start-drill {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: var(--navy-800);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.92rem;
+      font-weight: 700;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30, 53, 82, 0.22);
+    }
+
+    .btn-start-drill:active {
+      background: var(--navy-900);
+    }
+
+    /* ==========================================================================
+       COMPACT PROGRESS & ERROR STATUS BAR
+       ========================================================================== */
+    .status-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .status-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .status-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+    }
+
+    .status-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--navy-900);
+    }
+
+    .status-box.is-mastered .status-val {
+      color: var(--green-700);
+    }
+
+    .status-box.is-errors .status-val {
+      color: var(--rose-700);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-700), var(--green-600));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    /* ==========================================================================
+       GREEK PROMPT CARD & TYPING AREA (Fits Above iPhone Keyboard)
+       ========================================================================== */
+    .drill-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 12px 14px 14px;
+      margin-bottom: 10px;
+    }
+
+    .card-corners {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .corner-badge {
+      background: var(--bg-subtle);
+      color: var(--navy-800);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .corner-retry {
+      background: var(--rose-100);
+      color: var(--rose-700);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .greek-display {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: var(--font-greek);
+      font-size: clamp(1.75rem, 7.2vw, 2.35rem);
+      line-height: 1.25;
+      color: var(--navy-900);
+      padding: 8px 4px 12px;
+      word-break: break-word;
+    }
+
+    /* Typing Input & Action Buttons */
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .english-input {
+      width: 100%;
+      min-height: 48px;
+      padding: 11px 14px;
+      font-family: var(--font-ui);
+      font-size: 16px; /* Critical: >= 16px prevents iOS Safari auto-zoom */
+      font-weight: 600;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 2px solid var(--border-card);
+      border-radius: var(--radius-sm);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .english-input:focus {
+      outline: none;
+      border-color: var(--navy-800);
+      box-shadow: 0 0 0 3px rgba(30, 53, 82, 0.14);
+    }
+
+    .english-input:disabled {
+      background: var(--bg-page);
+      color: var(--text-secondary);
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1.35fr;
+      gap: 8px;
+    }
+
+    .btn-action {
+      appearance: none;
+      border: none;
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      font-weight: 700;
+      min-height: 46px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-action:active {
+      transform: translateY(1px);
+    }
+
+    .btn-dontknow {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-light);
+    }
+
+    .btn-check {
+      background: var(--navy-800);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(30, 53, 82, 0.22);
+    }
+
+    .btn-next {
+      width: 100%;
+      background: var(--navy-900);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(22, 38, 59, 0.24);
+    }
+
+    /* ==========================================================================
+       IMMEDIATE FEEDBACK BANNER
+       ========================================================================== */
+    .feedback-box {
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid transparent;
+      animation: popIn 0.16s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .feedback-box.correct {
+      background: var(--green-100);
+      border-color: var(--green-border);
+      color: var(--green-700);
+    }
+
+    .feedback-box.incorrect {
+      background: var(--rose-100);
+      border-color: var(--rose-border);
+      color: var(--rose-700);
+    }
+
+    .feedback-status {
+      font-size: 0.95rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .feedback-user-typed {
+      font-size: 0.82rem;
+      margin-bottom: 4px;
+      opacity: 0.9;
+    }
+
+    .feedback-meaning {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.72);
+      padding: 7px 10px;
+      border-radius: 8px;
+      margin-top: 4px;
+    }
+
+    .feedback-note {
+      font-size: 0.76rem;
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       SESSION COMPLETE SUMMARY SCREEN
+       ========================================================================== */
+    .summary-card {
+      background: var(--bg-card);
+      border: 2px solid var(--border-card);
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .summary-card h2 {
+      font-size: 1.35rem;
+      color: var(--navy-900);
+      margin-bottom: 6px;
+    }
+
+    .summary-card p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 16px;
+    }
+
+    .summary-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .metric-pill {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: 10px;
+      padding: 10px 6px;
+    }
+
+    .metric-pill strong {
+      display: block;
+      font-size: 1.15rem;
+      color: var(--navy-900);
+    }
+
+    .metric-pill span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .missed-review-list {
+      text-align: left;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 16px;
+      max-height: 210px;
+      overflow-y: auto;
+    }
+
+    .missed-review-title {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--rose-700);
+      margin-bottom: 6px;
+    }
+
+    .missed-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.85rem;
+    }
+
+    .missed-item:last-child {
+      border-bottom: none;
+    }
+
+    .missed-item-gr {
+      font-family: var(--font-greek);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .missed-item-count {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--rose-700);
+      background: var(--rose-100);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .summary-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-retry-missed {
+      width: 100%;
+      appearance: none;
+      border: none;
+      background: var(--rose-600);
+      color: #ffffff;
+      font-family: var(--font-ui);
+      font-size: 0.94rem;
+      font-weight: 700;
+      min-height: 46px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- COMPACT TOP BAR WITH CHAPTER DRAWER TOGGLE -->
+    <header class="top-bar">
+      <div class="top-bar-title">
+        <h1>Baugh Greek Drill</h1>
+        <span id="summarySelectionText">Ch 2–30 (324 words) · Random</span>
+      </div>
+      <button type="button" class="btn-chapter-toggle" id="btnToggleChapters" aria-expanded="false">
+        <span id="toggleChaptersLabel">Chapters</span>
+        <span id="toggleChaptersIcon">▼</span>
+      </button>
+    </header>
+
+    <!-- COLLAPSIBLE CHAPTER SELECTOR -->
+    <section class="chapter-drawer hidden" id="chapterDrawer" aria-label="Select Chapters">
+      <div class="quick-presets">
+        <button type="button" class="btn-chip" id="btnAll">All</button>
+        <button type="button" class="btn-chip" id="btnNone">None</button>
+        <button type="button" class="btn-chip" id="btnCh2to10">Ch 2–10</button>
+        <button type="button" class="btn-chip" id="btnCh11to20">Ch 11–20</button>
+        <button type="button" class="btn-chip" id="btnCh21to30">Ch 21–30</button>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+      <button type="button" class="btn-start-drill" id="btnApplyStart">Start / Restart Random Drill</button>
+    </section>
+
+    <!-- ACTIVE DRILL SECTION -->
+    <main id="drillSection">
+      <!-- LIVE MASTERY & ERROR COUNTERS -->
+      <div class="status-strip">
+        <div class="status-box is-mastered">
+          <span class="status-label">Mastered</span>
+          <span class="status-val" id="statMastered">0 / 324</span>
+        </div>
+        <div class="status-box">
+          <span class="status-label">Queue Left</span>
+          <span class="status-val" id="statQueue">324</span>
+        </div>
+        <div class="status-box is-errors">
+          <span class="status-label">Errors</span>
+          <span class="status-val" id="statErrors">0</span>
+        </div>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <!-- GREEK PROMPT + ENGLISH TYPING INPUT CARD -->
+      <div class="drill-card">
+        <div class="card-corners">
+          <span class="corner-badge" id="cardChLabel">Ch 2</span>
+          <span class="corner-retry hidden" id="cardRetryBadge">Retry</span>
+          <span class="corner-badge" id="cardIdLabel">#1</span>
+        </div>
+
+        <div class="greek-display" id="greekWordDisplay" lang="grc">ἀγάπη, ἡ</div>
+
+        <form class="input-group" id="answerForm" autocomplete="off">
+          <input
+            type="text"
+            id="englishInput"
+            class="english-input"
+            placeholder="Type English meaning..."
+            autocomplete="off"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="done"
+            aria-label="English meaning"
+          />
+
+          <div class="btn-row" id="submitRow">
+            <button type="button" class="btn-action btn-dontknow" id="btnDontKnow">Don't Know</button>
+            <button type="submit" class="btn-action btn-check" id="btnCheck">Check</button>
+          </div>
+
+          <button type="button" class="btn-action btn-next hidden" id="btnNext">Next Word →</button>
+        </form>
+
+        <!-- IMMEDIATE FEEDBACK BANNER -->
+        <div class="feedback-box hidden" id="feedbackBox" role="status" aria-live="polite">
+          <div class="feedback-status">
+            <span id="feedbackTitle">✓ Correct!</span>
+            <span id="feedbackSub"></span>
+          </div>
+          <div class="feedback-user-typed hidden" id="feedbackUserTyped"></div>
+          <div class="feedback-meaning" id="feedbackMeaning">love</div>
+          <div class="feedback-note hidden" id="feedbackNote"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- SESSION COMPLETE / EMPTY SUMMARY -->
+    <section class="summary-card hidden" id="summarySection">
+      <h2 id="summaryTitle">All Words Mastered!</h2>
+      <p id="summarySubtitle">You learned every word in your selected chapters.</p>
+
+      <div class="summary-metrics" id="summaryMetrics">
+        <div class="metric-pill">
+          <strong id="sumMastered">0</strong>
+          <span>Mastered</span>
+        </div>
+        <div class="metric-pill">
+          <strong id="sumErrors">0</strong>
+          <span>Errors</span>
+        </div>
+        <div class="metric-pill">
+          <strong id="sumAccuracy">100%</strong>
+          <span>Accuracy</span>
+        </div>
+      </div>
+
+      <div class="missed-review-list hidden" id="missedReviewList">
+        <div class="missed-review-title">Words Missed During Session</div>
+        <div id="missedItemsContainer"></div>
+      </div>
+
+      <div class="summary-btns">
+        <button type="button" class="btn-retry-missed hidden" id="btnDrillMissedOnly">Drill Missed Words Again</button>
+        <button type="button" class="btn-start-drill" id="btnRestartFull">Practice Full Selection Again</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       COMPLETE BAUGH GREEK VOCABULARY DATASET (CHAPTERS 2–30, 324 ENTRIES)
+       ========================================================================== */
+    const VOCAB_DATA = [{"id": 1, "ch": 2, "gr": "ἀγάπη, ἡ", "en": "love"}, {"id": 2, "ch": 2, "gr": "ἀλήθεια, ἡ", "en": "truth"}, {"id": 3, "ch": 2, "gr": "δικαιοσύνη, ἡ", "en": "righteousness"}, {"id": 4, "ch": 2, "gr": "εἰρήνη, ἡ", "en": "peace"}, {"id": 5, "ch": 2, "gr": "καρδία, ἡ", "en": "heart"}, {"id": 6, "ch": 2, "gr": "κεφαλή, ἡ", "en": "head"}, {"id": 7, "ch": 2, "gr": "σοφία, ἡ", "en": "wisdom"}, {"id": 8, "ch": 2, "gr": "φωνή, ἡ", "en": "voice, sound"}, {"id": 9, "ch": 2, "gr": "χαρά, ἡ", "en": "joy"}, {"id": 10, "ch": 2, "gr": "ψυχή, ἡ", "en": "soul; life"}, {"id": 11, "ch": 3, "gr": "ἄνθρωπος, ὁ", "en": "man; mankind"}, {"id": 12, "ch": 3, "gr": "δαιμόνιον, τό", "en": "demon"}, {"id": 13, "ch": 3, "gr": "δοῦλος, ὁ", "en": "slave"}, {"id": 14, "ch": 3, "gr": "εὐαγγέλιον, τό", "en": "good news, gospel"}, {"id": 15, "ch": 3, "gr": "θεός, ὁ", "en": "God"}, {"id": 16, "ch": 3, "gr": "κύριος, ὁ", "en": "lord; Lord"}, {"id": 17, "ch": 3, "gr": "λόγος, ὁ", "en": "word; reason; account"}, {"id": 18, "ch": 3, "gr": "παιδίον, τό", "en": "little child; dear child"}, {"id": 19, "ch": 3, "gr": "τέκνον, τό", "en": "child"}, {"id": 20, "ch": 3, "gr": "υἱός, ὁ", "en": "son"}, {"id": 21, "ch": 4, "gr": "ἀκούω", "en": "I hear; I listen"}, {"id": 22, "ch": 4, "gr": "βάλλω", "en": "I throw; I put"}, {"id": 23, "ch": 4, "gr": "βλέπω", "en": "I see"}, {"id": 24, "ch": 4, "gr": "γίνομαι", "en": "I become; it happens (3rd person sing.)"}, {"id": 25, "ch": 4, "gr": "δέχομαι", "en": "I receive"}, {"id": 26, "ch": 4, "gr": "ἔρχομαι", "en": "I come, go"}, {"id": 27, "ch": 4, "gr": "ἐσθίω", "en": "I eat"}, {"id": 28, "ch": 4, "gr": "ἔχω", "en": "I have, possess; I hold"}, {"id": 29, "ch": 4, "gr": "λύω", "en": "I loose, loosen, untie; I destroy"}, {"id": 30, "ch": 4, "gr": "πορεύομαι", "en": "I go, travel"}, {"id": 31, "ch": 5, "gr": "ἄγω", "en": "I lead, drive"}, {"id": 32, "ch": 5, "gr": "βαπτίζω", "en": "I baptize"}, {"id": 33, "ch": 5, "gr": "γράφω", "en": "I write"}, {"id": 34, "ch": 5, "gr": "διδάσκω", "en": "I teach"}, {"id": 35, "ch": 5, "gr": "θεραπεύω", "en": "I heal"}, {"id": 36, "ch": 5, "gr": "λέγω", "en": "I say, speak"}, {"id": 37, "ch": 5, "gr": "λογίζομαι", "en": "I consider, reckon"}, {"id": 38, "ch": 5, "gr": "μένω", "en": "I remain"}, {"id": 39, "ch": 5, "gr": "πιστεύω", "en": "I believe"}, {"id": 40, "ch": 5, "gr": "σῴζω", "en": "I save; I heal"}, {"id": 41, "ch": 6, "gr": "ἀγαπάω", "en": "I love"}, {"id": 42, "ch": 6, "gr": "αἰτέω", "en": "I ask for, request"}, {"id": 43, "ch": 6, "gr": "γεννάω", "en": "I sire, beget; I give birth to"}, {"id": 44, "ch": 6, "gr": "ἐρωτάω", "en": "I ask, question"}, {"id": 45, "ch": 6, "gr": "ζητέω", "en": "I seek; I try to"}, {"id": 46, "ch": 6, "gr": "καλέω", "en": "I call; I name"}, {"id": 47, "ch": 6, "gr": "λαλέω", "en": "I talk, speak"}, {"id": 48, "ch": 6, "gr": "πληρόω", "en": "I fulfill, complete; I fill"}, {"id": 49, "ch": 6, "gr": "ποιέω", "en": "I do, practice; I make"}, {"id": 50, "ch": 6, "gr": "φοβέομαι", "en": "I fear, am afraid"}, {"id": 51, "ch": 6, "gr": "οὐ, οὐκ, οὐχ", "en": "no; not"}, {"id": 52, "ch": 6, "gr": "οὐχί", "en": "no! (emphatic form of οὐ)"}, {"id": 53, "ch": 7, "gr": "ἀκολουθέω", "en": "I follow"}, {"id": 54, "ch": 7, "gr": "ἅπτομαι", "en": "I touch"}, {"id": 55, "ch": 7, "gr": "ἄρχομαι", "en": "I begin"}, {"id": 56, "ch": 7, "gr": "διώκω", "en": "I pursue; I persecute"}, {"id": 57, "ch": 7, "gr": "δοξάζω", "en": "I glorify"}, {"id": 58, "ch": 7, "gr": "εὐαγγελίζομαι", "en": "I preach the gospel, announce good news"}, {"id": 59, "ch": 7, "gr": "κηρύσσω", "en": "I announce, proclaim"}, {"id": 60, "ch": 7, "gr": "κόπτω", "en": "I cut"}, {"id": 61, "ch": 7, "gr": "πέμπω", "en": "I send"}, {"id": 62, "ch": 7, "gr": "πράσσω", "en": "I do"}, {"id": 63, "ch": 8, "gr": "ἀνοίγω", "en": "I open"}, {"id": 64, "ch": 8, "gr": "ἀποκαλύπτω", "en": "I reveal, uncover"}, {"id": 65, "ch": 8, "gr": "ἀπολύω", "en": "I release, send away; I destroy"}, {"id": 66, "ch": 8, "gr": "ἀσπάζομαι", "en": "I greet"}, {"id": 67, "ch": 8, "gr": "εἰσέρχομαι", "en": "I go into, enter"}, {"id": 68, "ch": 8, "gr": "ἐκβάλλω", "en": "I throw out; I send away; I divorce"}, {"id": 69, "ch": 8, "gr": "περιπατέω", "en": "I walk"}, {"id": 70, "ch": 8, "gr": "περισσεύω", "en": "I increase; I provide in abundance"}, {"id": 71, "ch": 8, "gr": "συνάγω", "en": "I gather together, assemble"}, {"id": 72, "ch": 8, "gr": "ὑποτάσσω", "en": "I subject"}, {"id": 73, "ch": 9, "gr": "ἁμαρτάνω (ἥμαρτον)", "en": "I sin; I err"}, {"id": 74, "ch": 9, "gr": "ἀναβαίνω (ἀνέβην)", "en": "I go up, ascend"}, {"id": 75, "ch": 9, "gr": "ἀποθνῄσκω (ἀπέθανον)", "en": "I die"}, {"id": 76, "ch": 9, "gr": "γινώσκω (ἔγνων)", "en": "I know; I understand, discern"}, {"id": 77, "ch": 9, "gr": "ἐξέρχομαι (ἐξῆλθον)", "en": "I go out, depart"}, {"id": 78, "ch": 9, "gr": "εὑρίσκω (εὗρον)", "en": "I find; I obtain"}, {"id": 79, "ch": 9, "gr": "καταβαίνω (κατέβην)", "en": "I go down, descend"}, {"id": 80, "ch": 9, "gr": "λαμβάνω (ἔλαβον)", "en": "I take, receive"}, {"id": 81, "ch": 9, "gr": "πίνω (ἔπιον)", "en": "I drink"}, {"id": 82, "ch": 9, "gr": "πίπτω (ἔπεσον)", "en": "I fall"}, {"id": 83, "ch": 9, "gr": "ἄγω (ἤγαγον) / συνάγω (συνήγαγον)", "en": "I lead, drive / I gather together (2nd aorist)"}, {"id": 84, "ch": 9, "gr": "βάλλω (ἔβαλον) / ἐκβάλλω (ἐξέβαλον)", "en": "I throw / I throw out (2nd aorist)"}, {"id": 85, "ch": 9, "gr": "βλέπω (εἶδον)", "en": "I see (2nd aorist)"}, {"id": 86, "ch": 9, "gr": "γίνομαι (ἐγενόμην)", "en": "I become; it happens (2nd aorist)"}, {"id": 87, "ch": 9, "gr": "ἔρχομαι (ἦλθον)", "en": "I come, go (2nd aorist)"}, {"id": 88, "ch": 9, "gr": "ἐσθίω (ἔφαγον)", "en": "I eat (2nd aorist)"}, {"id": 89, "ch": 9, "gr": "ἔχω (ἔσχον)", "en": "I have, possess; I hold (2nd aorist)"}, {"id": 90, "ch": 9, "gr": "λέγω (εἶπον)", "en": "I say, speak (2nd aorist)"}, {"id": 91, "ch": 10, "gr": "εἰμί", "en": "I am; I exist"}, {"id": 92, "ch": 10, "gr": "ἀγαθός, -ή, -όν", "en": "good"}, {"id": 93, "ch": 10, "gr": "ἀγαπητός, -ή, -όν", "en": "beloved, dear"}, {"id": 94, "ch": 10, "gr": "ἅγιος, -α, -ον", "en": "holy; saints (pl. substantive)"}, {"id": 95, "ch": 10, "gr": "δίκαιος, -α, -ον", "en": "righteous, just"}, {"id": 96, "ch": 10, "gr": "ἕτερος, -α, -ον", "en": "other, another, different"}, {"id": 97, "ch": 10, "gr": "κακός, -ή, -όν", "en": "bad, evil"}, {"id": 98, "ch": 10, "gr": "καλός, -ή, -όν", "en": "good, excellent; beautiful, handsome"}, {"id": 99, "ch": 10, "gr": "νεκρός, -ά, -όν", "en": "dead"}, {"id": 100, "ch": 10, "gr": "πιστός, -ή, -όν", "en": "faithful, believing"}, {"id": 101, "ch": 10, "gr": "πονηρός, -ά, -όν", "en": "evil, wicked"}, {"id": 102, "ch": 11, "gr": "αἰών, αἰῶνος, ὁ", "en": "age; the world"}, {"id": 103, "ch": 11, "gr": "αἰώνιος, -ον", "en": "eternal"}, {"id": 104, "ch": 11, "gr": "ἀνήρ, ἀνδρός, ὁ", "en": "man; husband"}, {"id": 105, "ch": 11, "gr": "γυνή, γυναικός, ἡ", "en": "woman; wife"}, {"id": 106, "ch": 11, "gr": "ὄνομα, ὀνόματος, τό", "en": "name"}, {"id": 107, "ch": 11, "gr": "πνεῦμα, πνεύματος, τό", "en": "Spirit; spirit; breath; wind"}, {"id": 108, "ch": 11, "gr": "πούς, ποδός, ὁ", "en": "foot"}, {"id": 109, "ch": 11, "gr": "σάρξ, σαρκός, ἡ", "en": "flesh"}, {"id": 110, "ch": 11, "gr": "σῶμα, σώματος, τό", "en": "body"}, {"id": 111, "ch": 11, "gr": "φῶς, φωτός, τό", "en": "light"}, {"id": 112, "ch": 11, "gr": "χείρ, χειρός, ἡ", "en": "hand"}, {"id": 113, "ch": 12, "gr": "ἀρχιερεύς, -έως, ὁ", "en": "high priest"}, {"id": 114, "ch": 12, "gr": "βασιλεύς, -έως, ὁ", "en": "king"}, {"id": 115, "ch": 12, "gr": "γραμματεύς, -έως, ὁ", "en": "scribe"}, {"id": 116, "ch": 12, "gr": "δύναμις, -εως, ἡ", "en": "power"}, {"id": 117, "ch": 12, "gr": "ἔθνος, -ους, τό", "en": "nation; Gentiles (pl.)"}, {"id": 118, "ch": 12, "gr": "μήτηρ, μητρός, ἡ", "en": "mother"}, {"id": 119, "ch": 12, "gr": "ὄρος, -ους, τό", "en": "mountain"}, {"id": 120, "ch": 12, "gr": "πᾶς, πᾶσα, πᾶν", "en": "all, every; whole"}, {"id": 121, "ch": 12, "gr": "πατήρ, πατρός, ὁ", "en": "father"}, {"id": 122, "ch": 12, "gr": "πίστις, -εως, ἡ", "en": "faith, trust"}, {"id": 123, "ch": 12, "gr": "πόλις, -εως, ἡ", "en": "city"}, {"id": 124, "ch": 13, "gr": "ἀπό", "en": "+ gen., from"}, {"id": 125, "ch": 13, "gr": "διά", "en": "+ gen., through; +acc., because of"}, {"id": 126, "ch": 13, "gr": "εἰς", "en": "+ acc., unto, into, to, in"}, {"id": 127, "ch": 13, "gr": "ἐκ", "en": "+ gen., out of, from"}, {"id": 128, "ch": 13, "gr": "ἐν", "en": "+ dat., in, on, among, by (means of)"}, {"id": 129, "ch": 13, "gr": "ἐπί", "en": "+ gen., on, upon; + dat., upon, on the basis of; + acc., against, upon"}, {"id": 130, "ch": 13, "gr": "κατά", "en": "+ gen., down from, against; + acc., according to"}, {"id": 131, "ch": 13, "gr": "μετά", "en": "+ gen., with; + acc., after"}, {"id": 132, "ch": 13, "gr": "παρά", "en": "+ gen., from, with; + dat., with, beside; + acc., beside"}, {"id": 133, "ch": 13, "gr": "περί", "en": "+ gen., concerning, about; + acc., around"}, {"id": 134, "ch": 13, "gr": "πρός", "en": "+ acc., to, toward, in the presence of"}, {"id": 135, "ch": 13, "gr": "σύν", "en": "+ dat., with, along with"}, {"id": 136, "ch": 13, "gr": "ὑπέρ", "en": "+ gen., on behalf of, for the sake of; + acc., above"}, {"id": 137, "ch": 13, "gr": "ὑπό", "en": "+ gen., by; + acc., under"}, {"id": 138, "ch": 14, "gr": "ἀπέρχομαι (ἀπελήλυθα)", "en": "I go away, leave"}, {"id": 139, "ch": 14, "gr": "ἐγγίζω (ἤγγικα)", "en": "I draw near, approach"}, {"id": 140, "ch": 14, "gr": "μαρτυρέω (μεμαρτύρηκα)", "en": "I testify, bear witness"}, {"id": 141, "ch": 14, "gr": "ὁράω (ἑώρακα or ἑόρακα)", "en": "I see"}, {"id": 142, "ch": 14, "gr": "πείθω (πέποιθα)", "en": "I persuade"}, {"id": 143, "ch": 14, "gr": "προσέρχομαι (προσελήλυθα)", "en": "I come to, approach"}, {"id": 144, "ch": 14, "gr": "τηρέω (τετήρηκα)", "en": "I keep; I guard"}, {"id": 145, "ch": 14, "gr": "βασιλεία, ἡ", "en": "kingdom"}, {"id": 146, "ch": 14, "gr": "ἔργον, τό", "en": "work; deed"}, {"id": 147, "ch": 14, "gr": "καί", "en": "and, also, even"}, {"id": 148, "ch": 15, "gr": "ἐπερωτάω", "en": "I ask; I question"}, {"id": 149, "ch": 15, "gr": "ζάω", "en": "I live, am alive"}, {"id": 150, "ch": 15, "gr": "θεωρέω", "en": "I look at, gaze"}, {"id": 151, "ch": 15, "gr": "παρακαλέω", "en": "I exhort; I comfort, console"}, {"id": 152, "ch": 15, "gr": "προσεύχομαι", "en": "I pray"}, {"id": 153, "ch": 15, "gr": "προσκυνέω", "en": "I worship, bow before"}, {"id": 154, "ch": 15, "gr": "ὑπάγω", "en": "I pass by, depart"}, {"id": 155, "ch": 15, "gr": "ἤδη", "en": "already"}, {"id": 156, "ch": 15, "gr": "λαός, ὁ", "en": "people, nation"}, {"id": 157, "ch": 15, "gr": "ὄχλος, ὁ", "en": "crowd"}, {"id": 158, "ch": 16, "gr": "αὐτός, -ή, -ό", "en": "he, she, it; himself, herself, itself; same"}, {"id": 159, "ch": 16, "gr": "ἑαυτοῦ, -ῆς, -οῦ", "en": "himself, herself, itself"}, {"id": 160, "ch": 16, "gr": "ἐγώ", "en": "I"}, {"id": 161, "ch": 16, "gr": "ἐμαυτοῦ", "en": "myself (genitive form; there is no nominative)"}, {"id": 162, "ch": 16, "gr": "ἐμός, -ή, -όν", "en": "my"}, {"id": 163, "ch": 16, "gr": "ἴδιος, -α, -ον", "en": "one’s own; peculiar"}, {"id": 164, "ch": 16, "gr": "οίκία, ἡ", "en": "household, family; house"}, {"id": 165, "ch": 16, "gr": "οἶκος, ὁ", "en": "house; household"}, {"id": 166, "ch": 16, "gr": "σεαυτοῦ", "en": "yourself (genitive form; there is no nominative)"}, {"id": 167, "ch": 16, "gr": "σύ", "en": "you"}, {"id": 168, "ch": 16, "gr": "ὧδε", "en": "here"}, {"id": 169, "ch": 17, "gr": "δέ", "en": "and; but, however"}, {"id": 170, "ch": 17, "gr": "εἰ", "en": "if; since; whether"}, {"id": 171, "ch": 17, "gr": "ἐκεῖνος, ἐκείνη, ἐκεῖνο", "en": "that"}, {"id": 172, "ch": 17, "gr": "νόμος, ὁ", "en": "law; principle"}, {"id": 173, "ch": 17, "gr": "ὅτι", "en": "that; because"}, {"id": 174, "ch": 17, "gr": "οὗτος, αὕτη, τοῦτο", "en": "this; he, she, it"}, {"id": 175, "ch": 17, "gr": "σάββατον, τό", "en": "Sabbath"}, {"id": 176, "ch": 17, "gr": "τίς, τί", "en": "who? what?; τί – why?"}, {"id": 177, "ch": 17, "gr": "τις, τι", "en": "someone, something; anyone, anything; certain"}, {"id": 178, "ch": 18, "gr": "αἴρω", "en": "I raise, lift; I carry, remove"}, {"id": 179, "ch": 18, "gr": "ἀπαγγέλλω", "en": "I announce, report"}, {"id": 180, "ch": 18, "gr": "ἀποκρίνομαι", "en": "I answer (direct object in dative case)"}, {"id": 181, "ch": 18, "gr": "ἀποκτείνω", "en": "I kill"}, {"id": 182, "ch": 18, "gr": "ἀποστέλλω", "en": "I send out"}, {"id": 183, "ch": 18, "gr": "ἐγείρω", "en": "I raise"}, {"id": 184, "ch": 18, "gr": "κρίνω", "en": "I judge; I condemn"}, {"id": 185, "ch": 18, "gr": "σπείρω", "en": "I plant"}, {"id": 186, "ch": 18, "gr": "ἄγγελος, ὁ", "en": "angel, messenger"}, {"id": 187, "ch": 18, "gr": "ἀπόστολος, ὁ", "en": "apostle; emissary"}, {"id": 188, "ch": 19, "gr": "κράζω", "en": "I shout, cry out (irregular future and aorist: κράξω, ἔκραξα)"}, {"id": 189, "ch": 19, "gr": "φέρω", "en": "I bear, carry (irregular future and aorist: οἴσω, ἤνεγκα)"}, {"id": 190, "ch": 19, "gr": "ἀρχή, ἡ", "en": "beginning"}, {"id": 191, "ch": 19, "gr": "γῆ, ἡ", "en": "earth; land"}, {"id": 192, "ch": 19, "gr": "ζωή, ἡ", "en": "life"}, {"id": 193, "ch": 19, "gr": "ἡμέρα, ἡ", "en": "day"}, {"id": 194, "ch": 19, "gr": "θάνατος, ὁ", "en": "death"}, {"id": 195, "ch": 19, "gr": "κόσμος, ὁ", "en": "world; adornment"}, {"id": 196, "ch": 19, "gr": "νύξ, νυκτός, ἡ", "en": "night"}, {"id": 197, "ch": 19, "gr": "οὐρανός, ὁ", "en": "heaven"}, {"id": 198, "ch": 19, "gr": "στόμα, στόματος, τό", "en": "mouth"}, {"id": 199, "ch": 20, "gr": "ὑπάρχω", "en": "I exist; I belong to"}, {"id": 200, "ch": 20, "gr": "χαίρω", "en": "I rejoice"}, {"id": 201, "ch": 20, "gr": "ἄρτος, ὁ", "en": "bread; loaf"}, {"id": 202, "ch": 20, "gr": "γλῶσσα, -ης, ἡ", "en": "tongue; speech, language"}, {"id": 203, "ch": 20, "gr": "δόξα, -ης, ἡ", "en": "glory, fame"}, {"id": 204, "ch": 20, "gr": "θάλασσα, -ης, ἡ", "en": "sea; lake"}, {"id": 205, "ch": 20, "gr": "καρπός, ὁ", "en": "fruit"}, {"id": 206, "ch": 20, "gr": "μή", "en": "no, not (used with non-indicative moods including participles)"}, {"id": 207, "ch": 20, "gr": "ὀφθαλμός, ὁ", "en": "eye"}, {"id": 208, "ch": 20, "gr": "πρόσωπον, τό", "en": "face; appearance; person"}, {"id": 209, "ch": 20, "gr": "τυφλός, -ή, -όν", "en": "blind (often used as a substantive: ὁ τυφλός “the blind man”)"}, {"id": 210, "ch": 21, "gr": "γραφή, ἡ", "en": "Scripture; writing"}, {"id": 211, "ch": 21, "gr": "ἐντολή, ἡ", "en": "commandment"}, {"id": 212, "ch": 21, "gr": "καιρός, ὁ", "en": "season; a time, age"}, {"id": 213, "ch": 21, "gr": "παραβολή, ἡ", "en": "parable"}, {"id": 214, "ch": 21, "gr": "ῥῆμα, ῥήματος, τό", "en": "word, speech"}, {"id": 215, "ch": 21, "gr": "χρόνος, ὁ", "en": "time"}, {"id": 216, "ch": 21, "gr": "ὥρα, ἡ", "en": "hour"}, {"id": 217, "ch": 21, "gr": "ἀλλά", "en": "but, however, in contrast"}, {"id": 218, "ch": 21, "gr": "γάρ", "en": "for, because (postpositive)"}, {"id": 219, "ch": 21, "gr": "εὐθύς", "en": "immediately"}, {"id": 220, "ch": 21, "gr": "οὖν", "en": "therefore, then (continuation of an argument) (postpositive)"}, {"id": 221, "ch": 22, "gr": "ἀμήν", "en": "truly"}, {"id": 222, "ch": 22, "gr": "ἄν", "en": "(not usually translated; indefinite particle) “ever”"}, {"id": 223, "ch": 22, "gr": "ἐάν", "en": "if, if ever (combination of εἰ and ἄν)"}, {"id": 224, "ch": 22, "gr": "ἐὰν μή", "en": "unless; if not"}, {"id": 225, "ch": 22, "gr": "ἕως", "en": "until; while (adverb); as prep. + gen. to, until"}, {"id": 226, "ch": 22, "gr": "ἵνα", "en": "in order that; that"}, {"id": 227, "ch": 22, "gr": "ὅπου", "en": "where (ὅπου ἄν or ὅπου ἐάν, wherever, whenever)"}, {"id": 228, "ch": 22, "gr": "ὅπως", "en": "in order that; that"}, {"id": 229, "ch": 22, "gr": "ὅταν", "en": "when, whenever"}, {"id": 230, "ch": 22, "gr": "ὅτε", "en": "when"}, {"id": 231, "ch": 22, "gr": "οὕτως", "en": "so, thus, in this way"}, {"id": 232, "ch": 22, "gr": "ὡς", "en": "as; like (with numbers: “about” “approximately”)"}, {"id": 233, "ch": 23, "gr": "οἶδα", "en": "I know"}, {"id": 234, "ch": 23, "gr": "ἀδελφός", "en": "brother"}, {"id": 235, "ch": 23, "gr": "ἀλλήλων", "en": "(of) one another (reciprocal pronoun; the genitive plural is the lexical form)"}, {"id": 236, "ch": 23, "gr": "ἄλλος, -η, -ο", "en": "other, another"}, {"id": 237, "ch": 23, "gr": "ἐξουσία, ἡ", "en": "authority; power"}, {"id": 238, "ch": 23, "gr": "ἰδού", "en": "look! behold! (an old imperative form from εἶδον that has become a particle)"}, {"id": 239, "ch": 23, "gr": "λίθος", "en": "stone"}, {"id": 240, "ch": 23, "gr": "λοιπός", "en": "remaining, rest"}, {"id": 241, "ch": 23, "gr": "ὅς, ἥ, ὅ", "en": "who, which"}, {"id": 242, "ch": 23, "gr": "ὅσος, -η, -ον", "en": "as much as, as many as; as great as; all that"}, {"id": 243, "ch": 23, "gr": "τοιοῦτος, τοιαύτη, τοιοῦτο(ν)", "en": "of such a kind, such as this, such"}, {"id": 244, "ch": 24, "gr": "διδάσκαλος, ὁ", "en": "teacher"}, {"id": 245, "ch": 24, "gr": "ἔρημος, -ον", "en": "deserted (adjective; masculine and feminine shares one form)"}, {"id": 246, "ch": 24, "gr": "ἔρημος, ἡ", "en": "desert, wilderness (noun)"}, {"id": 247, "ch": 24, "gr": "θρόνος, ὁ", "en": "throne"}, {"id": 248, "ch": 24, "gr": "Ἰησοῦς, ὁ", "en": "Jesus"}, {"id": 249, "ch": 24, "gr": "Ἰωάννης, ὁ", "en": "John"}, {"id": 250, "ch": 24, "gr": "μαθητής, ὁ", "en": "disciple"}, {"id": 251, "ch": 24, "gr": "ὁδός, ἡ", "en": "road, way"}, {"id": 252, "ch": 24, "gr": "προφήτης, ὁ", "en": "prophet"}, {"id": 253, "ch": 24, "gr": "σημεῖον, τό", "en": "sign; miracle"}, {"id": 254, "ch": 24, "gr": "συναγωγή, ἡ", "en": "synagogue"}, {"id": 255, "ch": 24, "gr": "Χριστός, ὁ", "en": "Christ, Messiah; anointed one"}, {"id": 256, "ch": 25, "gr": "ἕκαστος, -η, -ον", "en": "each"}, {"id": 257, "ch": 25, "gr": "ἐνώπιον", "en": "in the presence of, before (prep. + genitive)"}, {"id": 258, "ch": 25, "gr": "ἐπαγγελία, ἡ", "en": "promise"}, {"id": 259, "ch": 25, "gr": "ἤ", "en": "or; than"}, {"id": 260, "ch": 25, "gr": "κἀγώ", "en": "and I; even I"}, {"id": 261, "ch": 25, "gr": "μέν", "en": "and"}, {"id": 262, "ch": 25, "gr": "μηδέ", "en": "nor, and not (with non-indicative moods)"}, {"id": 263, "ch": 25, "gr": "οὐδέ", "en": "nor, and not"}, {"id": 264, "ch": 25, "gr": "πῶς", "en": "how; how?"}, {"id": 265, "ch": 25, "gr": "ὕδωρ, ὕδατος, τό", "en": "water"}, {"id": 266, "ch": 25, "gr": "χάρις, χάριτος, ἡ", "en": "grace, favor"}, {"id": 267, "ch": 26, "gr": "δεῖ", "en": "it is necessary, one must"}, {"id": 268, "ch": 26, "gr": "δοκέω", "en": "I seem to; I suppose, think"}, {"id": 269, "ch": 26, "gr": "δύναμαι", "en": "I am able to, I can"}, {"id": 270, "ch": 26, "gr": "θέλω", "en": "I want to, wish"}, {"id": 271, "ch": 26, "gr": "μέλλω", "en": "I am about to; it is destined (in third person)"}, {"id": 272, "ch": 26, "gr": "ἁμαρτία, ἡ", "en": "sin"}, {"id": 273, "ch": 26, "gr": "θέλημα, θελήματος, τό", "en": "will, wish"}, {"id": 274, "ch": 26, "gr": "ἱμάτιον, τό", "en": "clothing; coat"}, {"id": 275, "ch": 26, "gr": "πλοῖον, τό", "en": "boat"}, {"id": 276, "ch": 26, "gr": "πρό", "en": "+ gen., before, beforehand; in front of"}, {"id": 277, "ch": 26, "gr": "ὥστε", "en": "so that, with the result that; so as"}, {"id": 278, "ch": 27, "gr": "ἀνίστημι", "en": "I stand up, arise"}, {"id": 279, "ch": 27, "gr": "δίδωμι", "en": "I give"}, {"id": 280, "ch": 27, "gr": "ἵστημι", "en": "I stand. First aorist: ἔστησα, “I stood (something) up” (transitive); second aorist: ἔστην, “I stood up” (intransitive)"}, {"id": 281, "ch": 27, "gr": "παραδίδωμι", "en": "I hand over, betray"}, {"id": 282, "ch": 27, "gr": "τίθημι", "en": "I place, put; appoint"}, {"id": 283, "ch": 27, "gr": "αἷμα, αἷματος, τό", "en": "blood"}, {"id": 284, "ch": 27, "gr": "ἱερόν, τό", "en": "temple"}, {"id": 285, "ch": 27, "gr": "πύρ, πυρός, τό", "en": "fire"}, {"id": 286, "ch": 27, "gr": "τόπος, ὁ", "en": "place"}, {"id": 287, "ch": 27, "gr": "τότε", "en": "then, at that time"}, {"id": 288, "ch": 28, "gr": "ἀπόλλυμι/ἀπολλύω", "en": "I destroy (middle: I perish)"}, {"id": 289, "ch": 28, "gr": "ἀφίημι", "en": "I forgive; I allow; I dismiss"}, {"id": 290, "ch": 28, "gr": "κάθημαι", "en": "I sit; I stay"}, {"id": 291, "ch": 28, "gr": "φημί", "en": "I say"}, {"id": 292, "ch": 28, "gr": "δεξιός, -ά, -όν", "en": "right"}, {"id": 293, "ch": 28, "gr": "διό", "en": "wherefore, therefore"}, {"id": 294, "ch": 28, "gr": "εἴτε", "en": "if, whether"}, {"id": 295, "ch": 28, "gr": "καθώς", "en": "just as, as"}, {"id": 296, "ch": 28, "gr": "μέσος, -η, -ον", "en": "middle"}, {"id": 297, "ch": 28, "gr": "νῦν", "en": "now, at present"}, {"id": 298, "ch": 28, "gr": "οὔτε", "en": "not, nor"}, {"id": 299, "ch": 28, "gr": "τέ", "en": "and, but, also (postpositive)"}, {"id": 300, "ch": 29, "gr": "ἀληθής, -ές", "en": "true; genuine"}, {"id": 301, "ch": 29, "gr": "ἐκεῖ", "en": "there, in that place (adv.)"}, {"id": 302, "ch": 29, "gr": "ἔξω", "en": "out(side) (adv.); + gen., out of"}, {"id": 303, "ch": 29, "gr": "ἔτι", "en": "still, yet (adv.)"}, {"id": 304, "ch": 29, "gr": "μακάριος, -α, -ον", "en": "blessed"}, {"id": 305, "ch": 29, "gr": "μᾶλλον", "en": "more; rather"}, {"id": 306, "ch": 29, "gr": "μέγας, μεγάλη, μέγα", "en": "great; large"}, {"id": 307, "ch": 29, "gr": "μείζων, μεῖζον", "en": "greater; larger (comparative of μέγας)"}, {"id": 308, "ch": 29, "gr": "πάλιν", "en": "again (adv.)"}, {"id": 309, "ch": 29, "gr": "πλείων, πλεῖον", "en": "more; greater (comparative of πολύς)"}, {"id": 310, "ch": 29, "gr": "πολύς, πολλή, πολύ", "en": "much, many; often (adv.)"}, {"id": 311, "ch": 29, "gr": "πρεσβύτερος, -α, -ον", "en": "older, elder (comparative of πρεσβύς)"}, {"id": 312, "ch": 30, "gr": "δύο", "en": "two (not declined)"}, {"id": 313, "ch": 30, "gr": "δώδεκα", "en": "twelve (not declined)"}, {"id": 314, "ch": 30, "gr": "εἷς, μία, ἕν", "en": "one"}, {"id": 315, "ch": 30, "gr": "ἐλπίς, ἐλπίδος, ἡ", "en": "hope"}, {"id": 316, "ch": 30, "gr": "ἑπτά", "en": "seven (not declined)"}, {"id": 317, "ch": 30, "gr": "ἔσχατος, -η, -ον", "en": "last, final"}, {"id": 318, "ch": 30, "gr": "μηδείς, μηδεμία, μηδέν", "en": "no one"}, {"id": 319, "ch": 30, "gr": "μόνος, -η, -ον", "en": "only, the single"}, {"id": 320, "ch": 30, "gr": "ὅλος, -η, -ον", "en": "whole, entire"}, {"id": 321, "ch": 30, "gr": "οὐδείς, οὐδεμία, οὐδέν", "en": "no one"}, {"id": 322, "ch": 30, "gr": "πρῶτον", "en": "first, in the first place; earlier"}, {"id": 323, "ch": 30, "gr": "πρῶτος, -η, -ον", "en": "first"}, {"id": 324, "ch": 30, "gr": "τρεῖς, τρία", "en": "three"}];
+
+    /* ==========================================================================
+       SMART ENGLISH ANSWER MATCHING ENGINE
+       ========================================================================== */
+    function normalizeText(str) {
+      return str
+        .toLowerCase()
+        .replace(/[“”"']/g, "")
+        .replace(/[!?.,;:()[\]{}–—-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function stripLeadingHelpers(str) {
+      // Allow matching with or without leading "i ", "to ", "a ", "an ", "the "
+      return str
+        .replace(/^(i|to|a|an|the)\s+/i, "")
+        .trim();
+    }
+
+    function levenshtein(a, b) {
+      if (a === b) return 0;
+      const m = a.length;
+      const n = b.length;
+      if (m === 0) return n;
+      if (n === 0) return m;
+      const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+      for (let i = 0; i <= m; i++) dp[i][0] = i;
+      for (let j = 0; j <= n; j++) dp[0][j] = j;
+      for (let i = 1; i <= m; i++) {
+        for (let j = 1; j <= n; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          dp[i][j] = Math.min(
+            dp[i - 1][j] + 1,
+            dp[i][j - 1] + 1,
+            dp[i - 1][j - 1] + cost
+          );
+        }
+      }
+      return dp[m][n];
+    }
+
+    function extractAcceptableGlosses(rawEn) {
+      const candidates = new Set();
+
+      // Remove parenthetical grammatical notes like (3rd person sing.), (pl. substantive), etc.
+      const withoutParens = rawEn.replace(/\([^)]*\)/g, " ");
+
+      // Also handle special grammar notes after periods (like #280 ἵστημι)
+      const primarySection = withoutParens.split(/\.\s+(?:First|Second)/i)[0];
+
+      // Split on semicolons, slashes, and commas
+      const semicolonParts = primarySection.split(/[;/]/);
+      semicolonParts.forEach((part) => {
+        // Strip preposition case tags like "+ gen.," or "+ acc.," or "+ dat.,"
+        const cleanedPart = part.replace(/\+\s*(?:gen|acc|dat)\.?/gi, " ");
+        const normFull = normalizeText(cleanedPart);
+        if (normFull) {
+          candidates.add(normFull);
+          const stripped = stripLeadingHelpers(normFull);
+          if (stripped) candidates.add(stripped);
+        }
+
+        // Also split comma-separated synonyms (e.g., "word; reason; account" or "good, excellent")
+        cleanedPart.split(",").forEach((sub) => {
+          const normSub = normalizeText(sub);
+          if (normSub) {
+            candidates.add(normSub);
+            const strippedSub = stripLeadingHelpers(normSub);
+            if (strippedSub) candidates.add(strippedSub);
+          }
+        });
+      });
+
+      // Keep full normalized raw string just in case
+      const fullRawNorm = normalizeText(rawEn);
+      if (fullRawNorm) candidates.add(fullRawNorm);
+
+      return Array.from(candidates).filter((c) => c.length > 0);
+    }
+
+    function checkUserAnswer(userRaw, wordObj) {
+      const userNorm = normalizeText(userRaw);
+      if (!userNorm) return false;
+
+      // Reject single-letter guesses unless the target itself is "i" (ἐγώ)
+      const targets = extractAcceptableGlosses(wordObj.en);
+      if (userNorm.length === 1 && !targets.includes(userNorm)) {
+        return false;
+      }
+
+      const userStripped = stripLeadingHelpers(userNorm);
+      const userVariants = [userNorm];
+      if (userStripped && userStripped !== userNorm && userStripped.length > 1) {
+        userVariants.push(userStripped);
+      }
+
+      for (const u of userVariants) {
+        for (const t of targets) {
+          if (u === t) return true;
+          // Allow 1-character typo tolerance for words >= 5 characters
+          if (t.length >= 5 && Math.abs(u.length - t.length) <= 1) {
+            if (levenshtein(u, t) <= 1) return true;
+          }
+        }
+      }
+      return false;
+    }
+
+    /* ==========================================================================
+       APPLICATION STATE (Always Greek -> English, Always Random, Mastery Queue)
+       ========================================================================== */
+    const ALL_CHAPTERS = Array.from({ length: 29 }, (_, i) => i + 2); // Chapters 2..30
+
+    const state = {
+      selectedChapters: new Set(ALL_CHAPTERS),
+      drawerOpen: false,
+      totalSelected: 0,
+      queue: [],            // Active randomized queue of word objects
+      masteredIds: new Set(),
+      retryIds: new Set(),  // Words missed at least once in current session
+      errorCounts: {},      // { [wordId]: number }
+      totalErrors: 0,
+      awaitingNext: false
+    };
+
+    /* ==========================================================================
+       DOM REFERENCES
+       ========================================================================== */
+    const el = {
+      summarySelectionText: document.getElementById("summarySelectionText"),
+      btnToggleChapters: document.getElementById("btnToggleChapters"),
+      toggleChaptersIcon: document.getElementById("toggleChaptersIcon"),
+      chapterDrawer: document.getElementById("chapterDrawer"),
+      chapterGrid: document.getElementById("chapterGrid"),
+      btnAll: document.getElementById("btnAll"),
+      btnNone: document.getElementById("btnNone"),
+      btnCh2to10: document.getElementById("btnCh2to10"),
+      btnCh11to20: document.getElementById("btnCh11to20"),
+      btnCh21to30: document.getElementById("btnCh21to30"),
+      btnApplyStart: document.getElementById("btnApplyStart"),
+
+      drillSection: document.getElementById("drillSection"),
+      statMastered: document.getElementById("statMastered"),
+      statQueue: document.getElementById("statQueue"),
+      statErrors: document.getElementById("statErrors"),
+      progressFill: document.getElementById("progressFill"),
+
+      cardChLabel: document.getElementById("cardChLabel"),
+      cardRetryBadge: document.getElementById("cardRetryBadge"),
+      cardIdLabel: document.getElementById("cardIdLabel"),
+      greekWordDisplay: document.getElementById("greekWordDisplay"),
+
+      answerForm: document.getElementById("answerForm"),
+      englishInput: document.getElementById("englishInput"),
+      submitRow: document.getElementById("submitRow"),
+      btnDontKnow: document.getElementById("btnDontKnow"),
+      btnCheck: document.getElementById("btnCheck"),
+      btnNext: document.getElementById("btnNext"),
+
+      feedbackBox: document.getElementById("feedbackBox"),
+      feedbackTitle: document.getElementById("feedbackTitle"),
+      feedbackSub: document.getElementById("feedbackSub"),
+      feedbackUserTyped: document.getElementById("feedbackUserTyped"),
+      feedbackMeaning: document.getElementById("feedbackMeaning"),
+      feedbackNote: document.getElementById("feedbackNote"),
+
+      summarySection: document.getElementById("summarySection"),
+      summaryTitle: document.getElementById("summaryTitle"),
+      summarySubtitle: document.getElementById("summarySubtitle"),
+      summaryMetrics: document.getElementById("summaryMetrics"),
+      sumMastered: document.getElementById("sumMastered"),
+      sumErrors: document.getElementById("sumErrors"),
+      sumAccuracy: document.getElementById("sumAccuracy"),
+      missedReviewList: document.getElementById("missedReviewList"),
+      missedItemsContainer: document.getElementById("missedItemsContainer"),
+      btnDrillMissedOnly: document.getElementById("btnDrillMissedOnly"),
+      btnRestartFull: document.getElementById("btnRestartFull")
+    };
+
+    /* ==========================================================================
+       UTILITY FUNCTIONS
+       ========================================================================== */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getSelectedVocab() {
+      return VOCAB_DATA.filter((w) => state.selectedChapters.has(w.ch));
+    }
+
+    function formatChapterSummary() {
+      const sorted = Array.from(state.selectedChapters).sort((a, b) => a - b);
+      const count = getSelectedVocab().length;
+      if (sorted.length === 0) return "No chapters selected";
+      if (sorted.length === ALL_CHAPTERS.length) return `Ch 2–30 (${count} words) · Random`;
+      if (sorted.length === 1) return `Ch ${sorted[0]} (${count} words) · Random`;
+
+      // Check contiguous range
+      const isContiguous = sorted.every((val, idx) => idx === 0 || val === sorted[idx - 1] + 1);
+      if (isContiguous) {
+        return `Ch ${sorted[0]}–${sorted[sorted.length - 1]} (${count} words)`;
+      }
+      if (sorted.length <= 4) {
+        return `Ch ${sorted.join(", ")} (${count} words)`;
+      }
+      return `${sorted.length} chapters (${count} words)`;
+    }
+
+    /* ==========================================================================
+       CHAPTER DRAWER UI
+       ========================================================================== */
+    function renderChapterPills() {
+      el.chapterGrid.innerHTML = "";
+      ALL_CHAPTERS.forEach((ch) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        const active = state.selectedChapters.has(ch);
+        btn.className = "ch-pill" + (active ? " active" : "");
+        btn.textContent = `${ch}`;
+        btn.setAttribute("aria-label", `Chapter ${ch}`);
+        btn.setAttribute("aria-pressed", active ? "true" : "false");
+        btn.addEventListener("click", () => {
+          if (state.selectedChapters.has(ch)) {
+            state.selectedChapters.delete(ch);
+          } else {
+            state.selectedChapters.add(ch);
+          }
+          renderChapterPills();
+        });
+        el.chapterGrid.appendChild(btn);
+      });
+      el.summarySelectionText.textContent = formatChapterSummary();
+    }
+
+    function toggleDrawer(forceState) {
+      state.drawerOpen = typeof forceState === "boolean" ? forceState : !state.drawerOpen;
+      el.chapterDrawer.classList.toggle("hidden", !state.drawerOpen);
+      el.btnToggleChapters.setAttribute("aria-expanded", state.drawerOpen ? "true" : "false");
+      el.toggleChaptersIcon.textContent = state.drawerOpen ? "▲" : "▼";
+    }
+
+    /* ==========================================================================
+       DRILL ENGINE (MASTERY LOOP UNTIL ALL WORDS KNOWN)
+       ========================================================================== */
+    function startDrill(customPool = null) {
+      const pool = customPool || getSelectedVocab();
+      state.totalSelected = pool.length;
+      state.masteredIds.clear();
+      state.retryIds.clear();
+      state.errorCounts = {};
+      state.totalErrors = 0;
+      state.awaitingNext = false;
+      state.queue = shuffleArray(pool);
+
+      el.summarySelectionText.textContent = customPool
+        ? `Missed Review (${pool.length} words)`
+        : formatChapterSummary();
+
+      if (pool.length === 0) {
+        showEmptyState();
+        return;
+      }
+
+      el.summarySection.classList.add("hidden");
+      el.drillSection.classList.remove("hidden");
+      renderCurrentCard();
+    }
+
+    function updateStatusStrip() {
+      const mastered = state.masteredIds.size;
+      const total = state.totalSelected;
+      const remaining = state.queue.length;
+      const pct = total > 0 ? Math.round((mastered / total) * 100) : 0;
+
+      el.statMastered.textContent = `${mastered} / ${total}`;
+      el.statQueue.textContent = `${remaining}`;
+      el.statErrors.textContent = `${state.totalErrors}`;
+      el.progressFill.style.width = `${pct}%`;
+    }
+
+    function renderCurrentCard() {
+      updateStatusStrip();
+
+      if (state.queue.length === 0) {
+        showSessionComplete();
+        return;
+      }
+
+      const word = state.queue[0];
+      state.awaitingNext = false;
+
+      el.cardChLabel.textContent = `Ch ${word.ch}`;
+      el.cardIdLabel.textContent = `#${word.id}`;
+      el.cardRetryBadge.classList.toggle("hidden", !state.retryIds.has(word.id));
+      el.greekWordDisplay.textContent = word.gr;
+
+      // Reset input & feedback UI
+      el.englishInput.value = "";
+      el.englishInput.disabled = false;
+      el.submitRow.classList.remove("hidden");
+      el.btnNext.classList.add("hidden");
+      el.feedbackBox.classList.add("hidden");
+      el.feedbackBox.classList.remove("correct", "incorrect");
+
+      // Keep focus ready for typing on mobile/desktop
+      setTimeout(() => {
+        el.englishInput.focus({ preventScroll: true });
+      }, 30);
+    }
+
+    function handleSubmission(isDontKnow = false) {
+      if (state.queue.length === 0) return;
+
+      // If already showing feedback, pressing Enter/Submit advances to next card
+      if (state.awaitingNext) {
+        advanceToNextCard();
+        return;
+      }
+
+      const word = state.queue[0];
+      const rawInput = el.englishInput.value.trim();
+
+      // Require non-empty input unless user pressed "Don't Know"
+      if (!isDontKnow && rawInput.length === 0) {
+        el.englishInput.focus({ preventScroll: true });
+        return;
+      }
+
+      const isCorrect = !isDontKnow && checkUserAnswer(rawInput, word);
+      state.awaitingNext = true;
+
+      // Lock input and swap buttons to "Next Word"
+      el.englishInput.disabled = true;
+      el.submitRow.classList.add("hidden");
+      el.btnNext.classList.remove("hidden");
+
+      // Remove current item from front of queue
+      state.queue.shift();
+
+      if (isCorrect) {
+        state.masteredIds.add(word.id);
+
+        el.feedbackBox.classList.remove("hidden", "incorrect");
+        el.feedbackBox.classList.add("correct");
+        el.feedbackTitle.textContent = "✓ Correct!";
+        el.feedbackSub.textContent = `${state.masteredIds.size}/${state.totalSelected} mastered`;
+        el.feedbackUserTyped.classList.add("hidden");
+        el.feedbackMeaning.textContent = word.en;
+        el.feedbackNote.classList.add("hidden");
+      } else {
+        // Record error and re-insert randomly later in the queue so it repeats until mastered
+        state.totalErrors += 1;
+        state.retryIds.add(word.id);
+        state.errorCounts[word.id] = (state.errorCounts[word.id] || 0) + 1;
+
+        const minOffset = Math.min(2, state.queue.length);
+        const maxOffset = Math.min(6, state.queue.length);
+        const insertIdx =
+          state.queue.length === 0
+            ? 0
+            : minOffset + Math.floor(Math.random() * (maxOffset - minOffset + 1));
+        state.queue.splice(insertIdx, 0, word);
+
+        el.feedbackBox.classList.remove("hidden", "correct");
+        el.feedbackBox.classList.add("incorrect");
+        el.feedbackTitle.textContent = isDontKnow ? "Skipped — Study Meaning" : "✗ Incorrect";
+        el.feedbackSub.textContent = `Errors: ${state.totalErrors}`;
+
+        if (!isDontKnow && rawInput.length > 0) {
+          el.feedbackUserTyped.textContent = `Your answer: "${rawInput}"`;
+          el.feedbackUserTyped.classList.remove("hidden");
+        } else {
+          el.feedbackUserTyped.classList.add("hidden");
+        }
+
+        el.feedbackMeaning.textContent = word.en;
+        el.feedbackNote.textContent = "↻ Added back into the queue until you get it right.";
+        el.feedbackNote.classList.remove("hidden");
+      }
+
+      updateStatusStrip();
+      el.btnNext.focus({ preventScroll: true });
+    }
+
+    function advanceToNextCard() {
+      renderCurrentCard();
+    }
+
+    function showEmptyState() {
+      el.drillSection.classList.add("hidden");
+      el.summarySection.classList.remove("hidden");
+      el.summaryTitle.textContent = "No Chapters Selected";
+      el.summarySubtitle.textContent = "Open Chapters at the top and select at least one chapter (Ch 2–30).";
+      el.summaryMetrics.classList.add("hidden");
+      el.missedReviewList.classList.add("hidden");
+      el.btnDrillMissedOnly.classList.add("hidden");
+      el.btnRestartFull.textContent = "Open Chapter Selector";
+    }
+
+    function showSessionComplete() {
+      el.drillSection.classList.add("hidden");
+      el.summarySection.classList.remove("hidden");
+      el.summaryMetrics.classList.remove("hidden");
+
+      const mastered = state.masteredIds.size;
+      const errors = state.totalErrors;
+      const totalAttempts = mastered + errors;
+      const accuracy = totalAttempts > 0 ? Math.round((mastered / totalAttempts) * 100) : 100;
+
+      el.summaryTitle.textContent = errors === 0 ? "Flawless Mastery!" : "All Words Mastered!";
+      el.summarySubtitle.textContent =
+        errors === 0
+          ? `You answered all ${mastered} words correctly on the first try!`
+          : `You kept practicing missed words until all ${mastered} words were learned.`;
+
+      el.sumMastered.textContent = `${mastered}`;
+      el.sumErrors.textContent = `${errors}`;
+      el.sumAccuracy.textContent = `${accuracy}%`;
+      el.btnRestartFull.textContent = "Practice Full Selection Again";
+
+      // List any words that had errors
+      const missedWordIds = Object.keys(state.errorCounts).map((id) => Number(id));
+      if (missedWordIds.length > 0) {
+        const missedWords = VOCAB_DATA.filter((w) => missedWordIds.includes(w.id)).sort(
+          (a, b) => (state.errorCounts[b.id] || 0) - (state.errorCounts[a.id] || 0)
+        );
+
+        el.missedItemsContainer.innerHTML = "";
+        missedWords.forEach((w) => {
+          const row = document.createElement("div");
+          row.className = "missed-item";
+          const errs = state.errorCounts[w.id];
+          row.innerHTML = `
+            <div>
+              <div class="missed-item-gr">${escapeHtml(w.gr)}</div>
+              <div style="color: var(--text-secondary); font-size: 0.8rem;">${escapeHtml(w.en)}</div>
+            </div>
+            <span class="missed-item-count">${errs} error${errs === 1 ? "" : "s"}</span>
+          `;
+          el.missedItemsContainer.appendChild(row);
+        });
+
+        el.missedReviewList.classList.remove("hidden");
+        el.btnDrillMissedOnly.classList.remove("hidden");
+        el.btnDrillMissedOnly.textContent = `Drill ${missedWords.length} Missed Word${missedWords.length === 1 ? "" : "s"} Again`;
+      } else {
+        el.missedReviewList.classList.add("hidden");
+        el.btnDrillMissedOnly.classList.add("hidden");
+      }
+    }
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    /* ==========================================================================
+       EVENT LISTENERS
+       ========================================================================== */
+    el.btnToggleChapters.addEventListener("click", () => toggleDrawer());
+
+    el.btnAll.addEventListener("click", () => {
+      state.selectedChapters = new Set(ALL_CHAPTERS);
+      renderChapterPills();
+    });
+
+    el.btnNone.addEventListener("click", () => {
+      state.selectedChapters.clear();
+      renderChapterPills();
+    });
+
+    el.btnCh2to10.addEventListener("click", () => {
+      state.selectedChapters = new Set(ALL_CHAPTERS.filter((c) => c >= 2 && c <= 10));
+      renderChapterPills();
+    });
+
+    el.btnCh11to20.addEventListener("click", () => {
+      state.selectedChapters = new Set(ALL_CHAPTERS.filter((c) => c >= 11 && c <= 20));
+      renderChapterPills();
+    });
+
+    el.btnCh21to30.addEventListener("click", () => {
+      state.selectedChapters = new Set(ALL_CHAPTERS.filter((c) => c >= 21 && c <= 30));
+      renderChapterPills();
+    });
+
+    el.btnApplyStart.addEventListener("click", () => {
+      toggleDrawer(false);
+      startDrill();
+    });
+
+    el.answerForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      handleSubmission(false);
+    });
+
+    el.btnDontKnow.addEventListener("click", () => {
+      handleSubmission(true);
+    });
+
+    el.btnNext.addEventListener("click", () => {
+      advanceToNextCard();
+    });
+
+    el.btnDrillMissedOnly.addEventListener("click", () => {
+      const missedIds = Object.keys(state.errorCounts).map((id) => Number(id));
+      const missedPool = VOCAB_DATA.filter((w) => missedIds.includes(w.id));
+      if (missedPool.length > 0) {
+        startDrill(missedPool);
+      }
+    });
+
+    el.btnRestartFull.addEventListener("click", () => {
+      if (getSelectedVocab().length === 0) {
+        toggleDrawer(true);
+      } else {
+        startDrill();
+      }
+    });
+
+    /* ==========================================================================
+       INITIALIZE APP
+       ========================================================================== */
+    renderChapterPills();
+    startDrill();
+  </script>
+</body>
+</html>
